@@ -1,0 +1,224 @@
+.screen {
+  /* All in design pixels. */
+  --widest: 250; /* one strip */
+  --overhang: 20; /* printer beside the strips */
+  --printer: 50;
+  --below: 60; /* buttons */
+  --air: 24; /* above the strips, between printer and buttons, and under the buttons */
+
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  container-type: size;
+}
+
+/* Strips, printer and buttons as one block. On a low screen the 1:2 strips get narrower, so everything always fits. */
+.booth {
+  --strip: min(
+    calc(var(--widest) * var(--u)),
+    calc((100cqh - (3 * var(--air) + var(--printer) + var(--below)) * var(--u)) / 2)
+  );
+  --sheet: calc(2 * var(--strip));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Cuts the strips off at the mouth of the printer, but leaves its shadow free on the other sides. */
+.outlet {
+  width: var(--sheet);
+  height: calc(2 * var(--strip));
+  clip-path: inset(-40px -40px 0);
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  box-shadow: 0 0 calc(18 * var(--u)) rgb(36 80 184 / 0.16);
+  animation: rise var(--print-time) linear both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(104%);
+  }
+}
+
+.problem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+  padding: calc(10 * var(--u));
+  background: var(--pale);
+  font-size: calc(19 * var(--u));
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.retake {
+  height: calc(48 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+
+/* ---------- The printer: a small box, a little wider than the strips, with a dark mouth along its top ---------- */
+
+.printer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(var(--sheet) + 2 * var(--overhang) * var(--u));
+  height: calc(var(--printer) * var(--u));
+  padding: calc(6 * var(--u)) calc(20 * var(--u)) 0;
+  border-radius: calc(8 * var(--u)) calc(8 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+  background: linear-gradient(#2c5ac6, var(--blue) 45%, var(--blue-deep));
+  color: var(--cream);
+  box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) rgb(36 80 184 / 0.24);
+  overflow: hidden;
+}
+
+.printer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(7 * var(--u));
+  background: #122a68;
+}
+
+.brand {
+  width: calc(112.3 * var(--u));
+  height: calc(15 * var(--u));
+}
+
+.light {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.busy {
+  animation: blink 1s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Under the printer: the waiting text and the buttons take turns ---------- */
+
+.below {
+  display: grid;
+  place-items: center;
+  width: calc(var(--sheet) + 2 * var(--overhang) * var(--u));
+  height: calc(var(--below) * var(--u));
+  margin-top: calc(var(--air) * var(--u));
+}
+
+.below > * {
+  grid-area: 1 / 1;
+}
+
+.status {
+  font-size: calc(19 * var(--u));
+  text-align: center;
+  animation: appear 0.3s ease 0.4s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Exactly as wide as the printer. */
+.actions {
+  display: grid;
+  grid-template: 'home save share' auto / 1fr 1.4fr 1fr;
+  gap: calc(12 * var(--u));
+  width: 100%;
+  animation: enter 0.3s var(--ease-out);
+}
+
+.actions > * {
+  padding: 0;
+}
+
+.home {
+  grid-area: home;
+}
+
+.save {
+  grid-area: save;
+}
+
+.share {
+  grid-area: share;
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .screen {
+    --widest: 167;
+    --overhang: 12;
+    --printer: 44;
+    --below: 120;
+    --air: 16;
+  }
+
+  .problem {
+    font-size: calc(17 * var(--u));
+  }
+
+  /* Save lies under the thumb, with the other two below it. */
+  .actions {
+    grid-template: 'save save' auto 'home share' auto / 1fr 1fr;
+    gap: calc(8 * var(--u));
+  }
+}
+
+/* Phones held sideways: no room under the printer, so the buttons stand beside it. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .screen {
+    --printer: 44;
+    --below: 0;
+    --air: 10;
+  }
+
+  .booth {
+    display: grid;
+    grid-template: auto auto / auto auto;
+    column-gap: calc(28 * var(--u));
+    align-items: center;
+  }
+
+  .below {
+    grid-area: 1 / 2 / span 2;
+    width: calc(200 * var(--u));
+    height: auto;
+    margin: 0;
+  }
+
+  .actions {
+    grid-template: 'save save' auto 'home share' auto / 1fr 1fr;
+    gap: calc(10 * var(--u));
+  }
+}

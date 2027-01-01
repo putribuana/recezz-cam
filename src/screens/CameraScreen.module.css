@@ -1,0 +1,341 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: calc(560 * var(--u));
+  overflow: hidden;
+}
+
+.preview {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: calc(20 * var(--u)) calc(48 * var(--u)) 0;
+  border-radius: calc(20 * var(--u));
+  overflow: hidden;
+  background: var(--white);
+  container-type: size;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* People know themselves from the mirror. The rear camera shows others, who are not turned round. */
+.mirror {
+  transform: scaleX(-1);
+}
+
+/* Corner marks around the landscape part that ends up in the frame. The rest of the picture is veiled. */
+.guide {
+  position: absolute;
+  inset: 0;
+  width: min(100cqw, 100cqh * 4 / 3);
+  height: min(100cqh, 100cqw * 3 / 4);
+  margin: auto;
+  box-shadow: 0 0 0 100vmax rgb(252 248 238 / 0.6);
+  pointer-events: none;
+}
+
+.guide i {
+  position: absolute;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  border: 0 solid var(--white);
+  filter: drop-shadow(0 0 2px rgb(20 40 90 / 0.35));
+}
+
+.guide i:nth-child(1) {
+  top: calc(14 * var(--u));
+  left: calc(14 * var(--u));
+  border-width: calc(3 * var(--u)) 0 0 calc(3 * var(--u));
+}
+
+.guide i:nth-child(2) {
+  top: calc(14 * var(--u));
+  right: calc(14 * var(--u));
+  border-width: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+}
+
+.guide i:nth-child(3) {
+  bottom: calc(14 * var(--u));
+  left: calc(14 * var(--u));
+  border-width: 0 0 calc(3 * var(--u)) calc(3 * var(--u));
+}
+
+.guide i:nth-child(4) {
+  right: calc(14 * var(--u));
+  bottom: calc(14 * var(--u));
+  border-width: 0 calc(3 * var(--u)) calc(3 * var(--u)) 0;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+  background: var(--white);
+}
+
+.message p {
+  max-width: calc(420 * var(--u));
+  font-size: calc(24 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* As high as half of the landscape part that ends up in the frame. */
+.number {
+  color: var(--white);
+  font-family: var(--numerals);
+  font-weight: 400;
+  font-size: min(57cqh, 43cqw);
+  /* The height of the digits alone, which puts them exactly in the middle. */
+  line-height: 0.875;
+  text-shadow: 0 0.02em 0.14em rgb(20 40 90 / 0.3);
+  animation: appear 0.15s linear;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* White for a moment, and then the camera comes back. */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  opacity: 0;
+  animation: flash 0.65s linear;
+}
+
+@keyframes flash {
+  0%,
+  25% {
+    opacity: 1;
+  }
+}
+
+.strip {
+  position: absolute;
+  top: calc(40 * var(--u));
+  right: calc(32 * var(--u));
+  display: block;
+  width: calc(150 * var(--u));
+}
+
+button.strip {
+  transition: transform 0.3s var(--ease-out);
+}
+
+button.strip:hover {
+  transform: translateY(calc(-4 * var(--u)));
+}
+
+button.strip:active {
+  transform: scale(0.96);
+}
+
+.controls {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: calc(112 * var(--u));
+  padding-bottom: calc(8 * var(--u));
+}
+
+.take {
+  width: calc(280 * var(--u));
+  height: calc(64 * var(--u));
+  font-size: calc(21 * var(--u));
+}
+
+/* The camera buttons, at the right end of the row so that they never cover the picture. */
+.tools {
+  position: absolute;
+  right: calc(48 * var(--u));
+  display: flex;
+  gap: calc(10 * var(--u));
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(44px, calc(56 * var(--u)));
+  height: max(44px, calc(56 * var(--u)));
+  border-radius: 50%;
+  background: var(--pale);
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.tool svg {
+  width: 54%;
+  height: 54%;
+}
+
+.tool[aria-pressed='true'] {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.tool:active {
+  transform: scale(0.94);
+}
+
+.tool:disabled,
+.tool[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.frameButton,
+.thumbnails {
+  display: none;
+}
+
+/* Narrower on a phone whose camera buttons need the room. */
+.thumbnail {
+  flex: 0 1 calc(60 * var(--u));
+  aspect-ratio: 4 / 3;
+  border-radius: calc(10 * var(--u));
+  overflow: hidden;
+  background: var(--pale);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .preview {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .message p {
+    max-width: calc(300 * var(--u));
+  }
+
+  .strip {
+    display: none;
+  }
+
+  .controls {
+    display: grid;
+    grid-template: auto auto / auto minmax(0, 1fr) auto;
+    gap: calc(14 * var(--u)) calc(12 * var(--u));
+    justify-content: stretch;
+    height: calc(184 * var(--u));
+    padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(44 * var(--u)) calc(10 * var(--u));
+  }
+
+  .frameButton {
+    display: flex;
+    grid-row: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    width: calc(60 * var(--u));
+    height: calc(124 * var(--u));
+  }
+
+  .frameButton img {
+    width: calc(58 * var(--u));
+    height: calc(116 * var(--u));
+    background: var(--white);
+  }
+
+  .frameButton:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .thumbnails {
+    display: flex;
+    gap: calc(8 * var(--u));
+    align-items: center;
+  }
+
+  .tools {
+    position: static;
+    gap: calc(8 * var(--u));
+  }
+
+  .tool {
+    width: max(44px, calc(44 * var(--u)));
+    height: max(44px, calc(44 * var(--u)));
+  }
+
+  .take {
+    grid-column: 2 / -1;
+    width: 100%;
+    height: calc(56 * var(--u));
+    font-size: calc(19 * var(--u));
+  }
+}
+
+/* Phones held sideways: the picture gets the height, everything else sits in one low row under it. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .screen {
+    min-height: 300px;
+  }
+
+  .preview {
+    margin-top: 0;
+  }
+
+  .controls {
+    display: flex;
+    gap: calc(12 * var(--u));
+    justify-content: center;
+    height: calc(76 * var(--u));
+    padding: 0;
+  }
+
+  .thumbnails,
+  .frameButton {
+    display: none;
+  }
+
+  .tools {
+    position: absolute;
+  }
+
+  .strip {
+    display: block;
+    top: calc(16 * var(--u));
+    right: calc(16 * var(--u));
+    width: calc(90 * var(--u));
+  }
+
+  .take {
+    width: calc(260 * var(--u));
+    height: calc(56 * var(--u));
+  }
+}

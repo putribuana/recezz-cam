@@ -1,0 +1,230 @@
+.screen {
+  display: grid;
+  grid-template: auto auto auto / 1fr auto;
+  align-content: start;
+  min-height: 100dvh;
+}
+
+.screen > header {
+  grid-column: 1 / -1;
+}
+
+.title {
+  margin: calc(36 * var(--u)) 0 0 calc(48 * var(--u));
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(60 * var(--u));
+  line-height: calc(63 * var(--u));
+  letter-spacing: -0.02em;
+}
+
+.choice {
+  grid-area: 2 / 2;
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  height: calc(60 * var(--u));
+  margin: calc(40 * var(--u)) calc(48 * var(--u)) 0 0;
+}
+
+.chosen,
+.handle {
+  display: none;
+}
+
+.name {
+  font-size: calc(24 * var(--u));
+  line-height: calc(31 * var(--u));
+  letter-spacing: -0.015em;
+}
+
+.use {
+  width: calc(224 * var(--u));
+}
+
+.grid {
+  grid-area: 3 / 1 / auto / -1;
+  display: flex;
+  gap: calc(16 * var(--u));
+  margin: calc(56 * var(--u)) calc(48 * var(--u)) calc(48 * var(--u));
+}
+
+.card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  height: calc(400 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.16s ease;
+}
+
+.card img {
+  width: calc(140 * var(--u));
+  height: calc(280 * var(--u));
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card:hover {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.card:hover img {
+  transform: translateY(calc(-6 * var(--u)));
+}
+
+.card:active img {
+  transform: scale(0.97);
+}
+
+.card[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+
+.label {
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  line-height: calc(22 * var(--u));
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .screen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Title and grid are one column, in the middle of a wider screen. */
+  .title {
+    width: calc(360 * var(--u));
+    margin: calc(14 * var(--u)) auto 0;
+    font-size: calc(38 * var(--u));
+    line-height: calc(40 * var(--u));
+  }
+
+  .grid {
+    flex-wrap: wrap;
+    gap: calc(8 * var(--u));
+    width: calc(360 * var(--u));
+    margin: calc(16 * var(--u)) auto calc(32 * var(--u));
+  }
+
+  /* Room to scroll the last frames out from under the sheet. It stays when the sheet closes, so the frames do not jump. */
+  .picked .grid {
+    margin-bottom: calc(320 * var(--u));
+  }
+
+  .card {
+    flex: none;
+    width: calc(83 * var(--u));
+    height: calc(170 * var(--u));
+  }
+
+  .card img {
+    width: calc(75 * var(--u));
+    height: calc(150 * var(--u));
+  }
+
+  .label {
+    display: none;
+  }
+
+  /* A sheet that waits below the screen until a frame is tapped. */
+  .choice {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+    display: grid;
+    grid-template: auto auto auto 1fr / auto 1fr;
+    gap: 0 calc(24 * var(--u));
+    height: auto;
+    margin: 0;
+    padding: 0 calc(16 * var(--u)) calc(27 * var(--u)) calc(24 * var(--u));
+    border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0;
+    background: var(--white);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 -6px 24px rgb(36 80 184 / 0.14);
+    transform: translateY(105%);
+    visibility: hidden;
+    /* The finger moves the sheet, not the page behind it. */
+    touch-action: none;
+    user-select: none;
+    transition:
+      transform 0.32s var(--ease-out),
+      visibility 0s 0.32s;
+  }
+
+  .open .choice {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.32s var(--ease-out);
+  }
+
+  .open .dragged {
+    transition: none;
+  }
+
+  .handle {
+    display: grid;
+    grid-column: 1 / -1;
+    place-items: center;
+    width: calc(96 * var(--u));
+    height: calc(32 * var(--u));
+    margin: 0 auto;
+    border-radius: calc(12 * var(--u));
+  }
+
+  .handle::before {
+    content: '';
+    width: calc(44 * var(--u));
+    height: calc(5 * var(--u));
+    border-radius: calc(3 * var(--u));
+    background: var(--line);
+    transition: background-color 0.16s ease;
+  }
+
+  .handle:hover::before,
+  .open .dragged .handle::before {
+    background: var(--blue);
+  }
+
+  .chosen {
+    display: block;
+    grid-row: 2 / -1;
+    width: calc(118 * var(--u));
+    height: calc(236 * var(--u));
+  }
+
+  .name {
+    margin-top: calc(18 * var(--u));
+  }
+
+  .use {
+    width: 100%;
+    margin-top: calc(21 * var(--u));
+  }
+}
+
+/* Phones held sideways: a small sheet leaves the frames in view. */
+@media (max-width: 767px) and (max-height: 500px) {
+  .chosen {
+    width: calc(60 * var(--u));
+    height: calc(120 * var(--u));
+  }
+
+  .name {
+    margin-top: 0;
+  }
+
+  .use {
+    margin-top: calc(12 * var(--u));
+  }
+
+  .picked .grid {
+    margin-bottom: calc(200 * var(--u));
+  }
+}

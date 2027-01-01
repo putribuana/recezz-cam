@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Nothing leaves this machine: the page may only talk to its own origin (ws is Vite's reload channel in development). -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: ws://localhost:* wss://localhost:*" />
+    <meta name="theme-color" content="#FCF8EE" />
+    <meta name="description" content="Take a photo. Get a caricature too." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>RecezzCam</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
