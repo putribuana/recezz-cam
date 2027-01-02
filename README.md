@@ -1,5 +1,7 @@
 # RecezzCam
 
+<img src="docs/photo-strips.jpg" alt="Two RecezzCam photo strips side by side: the original photos and their caricatures" width="280">
+
 **RecezzCam**, a little photobooth experience right in your browser
 
 Pilih frame favoritmu, take 3 photos, and watch them turn into two cute photo strips: one with your original pictures and another with your very own caricature.
