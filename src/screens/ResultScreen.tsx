@@ -113,8 +113,16 @@ export function ResultScreen({ frame, shots, caricatures: work, onRetake, onHome
       <Header onHome={onHome} />
       <div className={styles.stage}>
         <div className={styles.booth}>
-          {/* Both strips, tight together. They wait for the drawing, then come out of the printer. */}
+          <div className={styles.printer} aria-hidden="true">
+            <Logo className={styles.brand} />
+            <span className={done ? styles.light : `${styles.light} ${styles.busy}`} />
+          </div>
+
+          {/* Both strips, tight together. They wait for the drawing, then come down out of the printer. */}
           <div className={styles.outlet}>
+            <div className={styles.wait} aria-live="polite">
+              {waiting && <Waiting />}
+            </div>
             {!waiting && (
               <div className={styles.paper} onAnimationEnd={() => setPrinted(true)}>
                 <PhotoStrip frame={frame} photos={shots.map((shot) => shot.url)} label="Original photo strip" />
@@ -136,15 +144,7 @@ export function ResultScreen({ frame, shots, caricatures: work, onRetake, onHome
             )}
           </div>
 
-          <div className={styles.printer} aria-hidden="true">
-            <Logo className={styles.brand} />
-            <span className={done ? styles.light : `${styles.light} ${styles.busy}`} />
-          </div>
-
-          <div className={styles.below}>
-            <div aria-live="polite">{waiting && <Waiting />}</div>
-            {done && <Actions keepsake={keepsake} onHome={onHome} />}
-          </div>
+          <div className={styles.below}>{done && <Actions keepsake={keepsake} onHome={onHome} />}</div>
         </div>
       </div>
     </main>

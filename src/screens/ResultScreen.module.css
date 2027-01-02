@@ -4,7 +4,7 @@
   --overhang: 20; /* printer beside the strips */
   --printer: 50;
   --below: 60; /* buttons */
-  --air: 24; /* above the strips, between printer and buttons, and under the buttons */
+  --air: 24; /* above the printer, between strips and buttons, and under the buttons */
 
   display: flex;
   flex-direction: column;
@@ -22,7 +22,7 @@
   container-type: size;
 }
 
-/* Strips, printer and buttons as one block. On a low screen the 1:2 strips get narrower, so everything always fits. */
+/* Printer, strips and buttons as one block. On a low screen the 1:2 strips get narrower, so everything always fits. */
 .booth {
   --strip: min(
     calc(var(--widest) * var(--u)),
@@ -37,9 +37,10 @@
 
 /* Cuts the strips off at the mouth of the printer, but leaves its shadow free on the other sides. */
 .outlet {
+  position: relative;
   width: var(--sheet);
   height: calc(2 * var(--strip));
-  clip-path: inset(-40px -40px 0);
+  clip-path: inset(0 -40px -40px);
 }
 
 .paper {
@@ -47,12 +48,12 @@
   grid-template-columns: 1fr 1fr;
   height: 100%;
   box-shadow: 0 0 calc(18 * var(--u)) rgb(36 80 184 / 0.16);
-  animation: rise var(--print-time) linear both;
+  animation: feed var(--print-time) linear both;
 }
 
-@keyframes rise {
+@keyframes feed {
   from {
-    transform: translateY(104%);
+    transform: translateY(-104%);
   }
 }
 
@@ -76,7 +77,7 @@
   font-size: calc(18 * var(--u));
 }
 
-/* ---------- The printer: a small box, a little wider than the strips, with a dark mouth along its top ---------- */
+/* ---------- The printer: a small box, a little wider than the strips, with a dark mouth along its bottom ---------- */
 
 .printer {
   position: relative;
@@ -86,8 +87,8 @@
   justify-content: space-between;
   width: calc(var(--sheet) + 2 * var(--overhang) * var(--u));
   height: calc(var(--printer) * var(--u));
-  padding: calc(6 * var(--u)) calc(20 * var(--u)) 0;
-  border-radius: calc(8 * var(--u)) calc(8 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+  padding: 0 calc(20 * var(--u)) calc(6 * var(--u));
+  border-radius: calc(16 * var(--u)) calc(16 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
   background: linear-gradient(#2c5ac6, var(--blue) 45%, var(--blue-deep));
   color: var(--cream);
   box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) rgb(36 80 184 / 0.24);
@@ -97,7 +98,7 @@
 .printer::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
+  inset: auto 0 0;
   height: calc(7 * var(--u));
   background: #122a68;
 }
@@ -124,18 +125,11 @@
   }
 }
 
-/* ---------- Under the printer: the waiting text and the buttons take turns ---------- */
+/* ---------- The waiting text, just under the printer, where the strips will come ---------- */
 
-.below {
-  display: grid;
-  place-items: center;
-  width: calc(var(--sheet) + 2 * var(--overhang) * var(--u));
-  height: calc(var(--below) * var(--u));
-  margin-top: calc(var(--air) * var(--u));
-}
-
-.below > * {
-  grid-area: 1 / 1;
+.wait {
+  position: absolute;
+  inset: calc(var(--air) * var(--u)) 0 auto;
 }
 
 .status {
@@ -148,6 +142,16 @@
   from {
     opacity: 0;
   }
+}
+
+/* ---------- Under the strips: the buttons ---------- */
+
+.below {
+  display: grid;
+  place-items: center;
+  width: calc(var(--sheet) + 2 * var(--overhang) * var(--u));
+  height: calc(var(--below) * var(--u));
+  margin-top: calc(var(--air) * var(--u));
 }
 
 /* Exactly as wide as the printer. */
@@ -195,7 +199,7 @@
   }
 }
 
-/* Phones held sideways: no room under the printer, so the buttons stand beside it. */
+/* Phones held sideways: no room under the strips, so the buttons stand beside them. */
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .screen {
     --printer: 44;
@@ -207,7 +211,7 @@
     display: grid;
     grid-template: auto auto / auto auto;
     column-gap: calc(28 * var(--u));
-    align-items: center;
+    place-items: center;
   }
 
   .below {

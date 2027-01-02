@@ -8,7 +8,7 @@ export const CONFIG = {
   countMs: 1000,
   /** After a photo the camera picture flashes white and is then seen without a number, until the next count. Milliseconds. */
   restMs: 1000,
-  /** How long the strips take to rise, like a slow receipt. */
+  /** How long the strips take to come down out of the printer, like a slow receipt. */
   printMs: 6000,
   /** After this long the photos come out without waiting any further for the caricature. Milliseconds. */
   drawingLimitMs: 60_000,
