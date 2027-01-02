@@ -1,8 +1,6 @@
 # RecezzCam
 
-**RecezzCam**, a little photobooth experience right in your browser!
-<img width="1600" height="1600" alt="image" src="https://github.com/user-attachments/assets/60b17aaa-8bd5-40e3-bec3-0250f6289da9" />
-
+**RecezzCam**, a little photobooth experience right in your browser
 
 Pilih frame favoritmu, take 3 photos, and watch them turn into two cute photo strips: one with your original pictures and another with your very own caricature.
 
